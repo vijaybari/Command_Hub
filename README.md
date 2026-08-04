@@ -1,109 +1,91 @@
+<div align="center">
+
 # 🚀 Command Hub
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+**A modern Command Manager built with Python and PyQt6**
+
+Organize your frequently used commands into categories and copy them to your clipboard with a single click.
+
+<img src="assets/screenshot.png" alt="Command Hub Screenshot" width="900"/>
+
+![Python](https://img.shields.io/badge/Python-3.10+-blue)
 ![PyQt6](https://img.shields.io/badge/PyQt6-GUI-green)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-orange)
 
-
-A modern **Command Manager** built with **Python** and **PyQt6**.
-
-Command Hub helps you organize frequently used commands into categories and copy them to your clipboard with a single click.
-
-Perfect for:
-
-* 💻 Software Developers
-* 🛠 Embedded Engineers
-* ☁ DevOps Engineers
-* 🐍 Python Developers
-* ⚙ Linux Users
-* 🚗 Automotive Engineers
-* Anyone who frequently reuses terminal commands
+</div>
 
 ---
 
 # ✨ Features
 
-* Custom borderless modern UI
-* Create unlimited command categories
-* Add unlimited commands
-* Search commands instantly
-* One-click copy to clipboard
-* Automatically saves everything in JSON
-* Lightweight and fast
-* No database required
+* 🎯 Organize commands into categories
+* 📋 One-click copy to clipboard
+* 🔍 Instant command search
+* 💾 Automatic JSON-based data storage
+* 🎨 Modern cyber-themed UI
+* 🚀 Lightweight and fast
+* 🖥 Cross-platform (Windows, Linux, macOS)
+* 📂 No database required
+
+---
+
+# 📷 Demo
+
+<img src="assets/demo.gif" alt="Application Demo" width="900"/>
 
 ---
 
 # 📂 Project Structure
 
-```
+```text
 CommandHub/
 │
-├── main.py               # Main application
-├── commands.json         # Stores all categories and commands
-├── README.md
-└── requirements.txt
+├── assets/
+│   ├── screenshot.png
+│   └── demo.gif
+│
+├── main.py
+├── commands.json
+├── requirements.txt
+├── LICENSE
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-# 🖥 Requirements
+# 🛠 Requirements
 
-* Python 3.10 or later
-* Windows / Linux / macOS
-
----
-
-# Step 1 – Install Python
-
-Download Python from
-
-https://www.python.org/downloads/
-
-During installation make sure you enable
-
-```
-✓ Add Python to PATH
-```
-
-Verify installation
-
-```bash
-python --version
-```
-
-or
-
-```bash
-python3 --version
-```
+* Python 3.10 or newer
+* pip
+* PyQt6
 
 ---
 
-# Step 2 – Download the Project
+# 🚀 Installation
 
-Clone the repository
+## 1. Clone the Repository
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/CommandHub.git
 ```
 
-or simply download the ZIP file and extract it.
-
-Open the project folder.
+```bash
+cd CommandHub
+```
 
 ---
 
-# Step 3 – Create a Virtual Environment (Recommended)
+## 2. Create a Virtual Environment (Recommended)
 
-Windows
+### Windows
 
 ```bash
 python -m venv venv
 ```
 
-Linux / macOS
+### Linux / macOS
 
 ```bash
 python3 -m venv venv
@@ -111,15 +93,15 @@ python3 -m venv venv
 
 ---
 
-# Step 4 – Activate the Virtual Environment
+## 3. Activate the Virtual Environment
 
-### Windows
+### Windows (Command Prompt)
 
 ```bash
 venv\Scripts\activate
 ```
 
-### PowerShell
+### Windows (PowerShell)
 
 ```powershell
 .\venv\Scripts\Activate.ps1
@@ -131,109 +113,64 @@ venv\Scripts\activate
 source venv/bin/activate
 ```
 
-After activation you should see
-
-```
-(venv)
-```
-
-before your terminal path.
-
 ---
 
-# Step 5 – Install Dependencies
-
-```bash
-pip install PyQt6
-```
-
-or
+## 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Example `requirements.txt`
-
-```
-PyQt6
-```
-
 ---
 
-# Step 6 – Run the Application
+## 5. Run the Application
 
 ```bash
 python main.py
 ```
 
-or
+---
 
-```bash
-python3 main.py
-```
+# 📖 How to Use
 
-The application window will open.
+### Create a Category
+
+Click the **+ Category** button and create categories such as:
+
+* Git
+* Docker
+* Linux
+* Python
+* AUTOSAR
+* Windows
+* ADB
 
 ---
 
-# How to Use
+### Select a Category
 
-## 1. Create a Category
-
-Click
-
-```
-+ Category
-```
-
-Example
-
-```
-Git
-Linux
-Python
-Docker
-AUTOSAR
-Windows
-ADB
-```
+Choose a category from the left panel.
 
 ---
 
-## 2. Select the Category
+### Add a Command
 
-Click on the category from the left panel.
+Click **+ Command**
 
----
+Enter:
 
-## 3. Add Commands
+* Command Name
+* Command
 
-Click
+Example:
 
-```
-+ Command
-```
+**Name**
 
-Enter
-
-```
-Command Name
-```
-
-Example
-
-```
+```text
 Git Pull
 ```
 
-Enter
-
-```
-Command
-```
-
-Example
+**Command**
 
 ```bash
 git pull origin main
@@ -241,42 +178,38 @@ git pull origin main
 
 ---
 
-## 4. Copy Commands
+### Copy a Command
 
-Simply click the command button.
+Click any command button.
 
-The command is automatically copied to your clipboard.
+The command is instantly copied to your clipboard.
 
-Paste it anywhere using
-
-```
-Ctrl + V
-```
+Paste it anywhere using **Ctrl + V**.
 
 ---
 
-## 5. Search Commands
+### Search Commands
 
-Use the search bar to instantly filter commands inside the selected category.
+Use the search bar to instantly filter commands within the selected category.
 
 ---
 
-# Data Storage
+# 💾 Data Storage
 
-All commands are stored locally inside
+All data is stored locally inside:
 
-```
+```text
 commands.json
 ```
 
-Example
+Example:
 
 ```json
 {
   "Git": [
     {
       "name": "Clone",
-      "command": "git clone <url>"
+      "command": "git clone <repository-url>"
     },
     {
       "name": "Pull",
@@ -286,113 +219,132 @@ Example
 }
 ```
 
-No internet connection is required.
+No cloud storage.
 
-No cloud storage is used.
+No internet connection required.
 
-Everything remains on your computer.
+Everything stays on your computer.
 
 ---
 
-# Technologies Used
+# 🛠 Technologies Used
 
 * Python
 * PyQt6
-* JSON
 * Qt Widgets
+* JSON
 
 ---
 
-# Customization Ideas
+# 📋 Future Improvements
 
-You can easily extend this project by adding:
-
-* Dark / Light Theme
-* Command Editing
-* Delete Commands
-* Delete Categories
-* Export to JSON
-* Import JSON
-* SQLite Database
-* Keyboard Shortcuts
+* Edit commands
+* Delete commands
+* Delete categories
+* Import / Export JSON
+* SQLite support
+* Keyboard shortcuts
 * Favorites
-* Recently Used Commands
-* Multi-line Commands
-* Syntax Highlighting
-* Icons
-* System Tray Support
-* Global Hotkeys
+* Multi-line commands
+* Command descriptions
+* Dark / Light themes
+* System tray support
+* Global hotkeys
 
 ---
 
-# Common Errors
+# ⚠ Common Issues
 
-## "python is not recognized"
+## Python is not recognized
 
-Python is either not installed or not added to PATH.
-
-Reinstall Python and enable
-
-```
-Add Python to PATH
-```
+Ensure Python is installed and **Add Python to PATH** was selected during installation.
 
 ---
 
-## "No module named PyQt6"
+## No module named PyQt6
 
-Install PyQt6
+Install the required dependency:
 
 ```bash
-pip install PyQt6
+pip install -r requirements.txt
 ```
 
 ---
 
 ## Commands are not saved
 
-Ensure the application has permission to create
+Make sure the application has permission to create and modify:
 
-```
+```text
 commands.json
 ```
 
-inside the project directory.
+---
+
+# 🤝 Contributing
+
+Contributions are always welcome.
+
+If you have ideas for improvements:
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Open a Pull Request.
 
 ---
 
-# Future Improvements
+# 📺 YouTube Tutorial
 
-* Drag-and-drop categories
-* Import/Export commands
-* Cloud synchronization
-* Command history
-* Multiple themes
-* Tag support
-* Command descriptions
-* Keyboard navigation
-* Portable executable build
+A complete tutorial explaining how this application was built is available on my YouTube channel:
 
----
+## **The Engineer's Treatment (TET)**
 
-# Contributing
+The video covers:
 
-Contributions are welcome!
+* Building the UI with PyQt6
+* Creating a frameless desktop application
+* Managing categories and commands
+* JSON file handling
+* Clipboard integration
+* Custom styling using Qt Style Sheets (QSS)
+* Running and extending the application
 
-Feel free to fork the repository, create a new branch, improve the project, and submit a Pull Request.
+If you find this project useful, consider subscribing for more tutorials on:
 
----
-
-# License
-
-This project is released under the MIT License.
-
-You are free to use, modify, and distribute it.
+* Python
+* Desktop Applications
+* Embedded Systems
+* Automotive Software
+* Productivity Tools
 
 ---
 
-# Support
+# ⭐ Support
 
-If this project helped you, consider giving it a ⭐ on GitHub.
+If you found this project helpful:
 
-It helps others discover the project and supports future development.
+* ⭐ Star this repository
+* 🍴 Fork the project
+* 📺 Subscribe to **The Engineer's Treatment (TET)**
+* 🛠 Share it with fellow developers
+
+Your support motivates me to create more open-source projects and educational content.
+
+---
+
+# 📄 License
+
+This project is licensed under the **MIT License**.
+
+See the **LICENSE** file for more information.
+
+---
+
+<div align="center">
+
+### Happy Coding! 🚀
+
+Made with ❤️ by **Vijay Bari**
+
+</div>
