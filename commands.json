@@ -1,0 +1,24 @@
+{
+  "Linux": [
+    {
+      "name": "List files",
+      "command": "ls -la"
+    },
+    {
+      "name": "Disk usage",
+      "command": "df -h"
+    }
+  ],
+  "Trace32": [
+    {
+      "name": "Reset Target",
+      "command": "SYStem.RESeT"
+    }
+  ],
+  "Bash": [
+    {
+      "name": "List DIR Special",
+      "command": "DIR /B"
+    }
+  ]
+}
