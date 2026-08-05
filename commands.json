@@ -1,24 +1,5225 @@
 {
   "Linux": [
     {
-      "name": "List files",
-      "command": "ls -la"
+      "name": "List files (detailed)",
+      "command": "ls -la",
+      "description": "Lists all files including hidden ones in long format with permissions, owner, size and timestamps.",
+      "tags": [
+        "linux",
+        "filesystem",
+        "list",
+        "ls",
+        "detailed"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785592355.4943197
     },
     {
-      "name": "Disk usage",
-      "command": "df -h"
+      "name": "List files sorted by time",
+      "command": "ls -lhtr",
+      "description": "Lists files sorted by modification time (oldest first) with human-readable sizes.",
+      "tags": [
+        "linux",
+        "filesystem",
+        "time",
+        "sort",
+        "ls"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785289368.4943576
+    },
+    {
+      "name": "List files recursively",
+      "command": "ls -R /etc",
+      "description": "Recursively lists all files and directories starting from /etc.",
+      "tags": [
+        "linux",
+        "filesystem",
+        "etc",
+        "recursive",
+        "ls"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785404049.494376
+    },
+    {
+      "name": "Current directory",
+      "command": "pwd",
+      "description": "Prints the current working directory absolute path.",
+      "tags": [
+        "linux",
+        "filesystem",
+        "pwd",
+        "directory"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785447762.4943886
+    },
+    {
+      "name": "Change directory",
+      "command": "cd /path/to/dir",
+      "description": "Changes the current directory to specified path. Use <path> as placeholder.",
+      "tags": [
+        "linux",
+        "filesystem",
+        "navigation",
+        "cd"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785504384.4943993
+    },
+    {
+      "name": "Make directory",
+      "command": "mkdir -p /path/to/newdir",
+      "description": "Creates directories recursively, including parent directories if needed.",
+      "tags": [
+        "linux",
+        "filesystem",
+        "mkdir",
+        "create",
+        "directory"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785055521.4944105
+    },
+    {
+      "name": "Remove file",
+      "command": "rm -f file.txt",
+      "description": "Forcibly removes a file without confirmation.",
+      "tags": [
+        "linux",
+        "filesystem",
+        "delete",
+        "file",
+        "rm"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785699214.4944208
+    },
+    {
+      "name": "Remove directory recursively",
+      "command": "rm -rf /path/to/dir",
+      "description": "Dangerous: recursively deletes a directory and all its contents without confirmation.",
+      "tags": [
+        "linux",
+        "dangerous",
+        "rm",
+        "filesystem",
+        "directory",
+        "delete",
+        "recursive"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785619021.494434
+    },
+    {
+      "name": "Copy file",
+      "command": "cp source.txt dest.txt",
+      "description": "Copies a file from source to destination.",
+      "tags": [
+        "linux",
+        "filesystem",
+        "file",
+        "cp",
+        "copy"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785592306.4944444
+    },
+    {
+      "name": "Copy directory recursively",
+      "command": "cp -r source_dir dest_dir",
+      "description": "Recursively copies a directory and its contents.",
+      "tags": [
+        "linux",
+        "filesystem",
+        "copy",
+        "directory",
+        "cp",
+        "recursive"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785872034.4944558
+    },
+    {
+      "name": "Move / Rename file",
+      "command": "mv old.txt new.txt",
+      "description": "Moves or renames a file/directory from old to new path.",
+      "tags": [
+        "linux",
+        "filesystem",
+        "mv",
+        "rename",
+        "move"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785567426.4944658
+    },
+    {
+      "name": "Find files by name",
+      "command": "find / -type f -name \"*.log\" 2>/dev/null",
+      "description": "Searches the entire filesystem for files with .log extension, suppressing permission errors.",
+      "tags": [
+        "linux",
+        "name",
+        "find",
+        "log",
+        "search",
+        "filesystem"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785929708.4944797
+    },
+    {
+      "name": "Find files modified in last 7 days",
+      "command": "find /var/log -type f -mtime -7",
+      "description": "Finds files in /var/log modified within last 7 days.",
+      "tags": [
+        "linux",
+        "logs",
+        "find",
+        "search",
+        "filesystem",
+        "mtime"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785289519.4944916
+    },
+    {
+      "name": "Find large files >500M",
+      "command": "find / -type f -size +500M -exec ls -lh {} \\; 2>/dev/null",
+      "description": "Finds files larger than 500MB across filesystem and shows detailed sizes.",
+      "tags": [
+        "linux",
+        "disk",
+        "find",
+        "filesystem",
+        "large-files",
+        "size"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785288478.4945035
+    },
+    {
+      "name": "Disk usage (human readable)",
+      "command": "df -h",
+      "description": "Shows disk usage for all mounted filesystems in human-readable format.",
+      "tags": [
+        "linux",
+        "df",
+        "monitoring",
+        "disk",
+        "storage"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785110388.494514
+    },
+    {
+      "name": "Disk usage with inode info",
+      "command": "df -i",
+      "description": "Shows inode usage, useful to diagnose 'no space left' despite free disk.",
+      "tags": [
+        "linux",
+        "df",
+        "inode",
+        "disk",
+        "storage"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785666229.4945254
+    },
+    {
+      "name": "Directory size",
+      "command": "du -sh /var/*",
+      "description": "Shows total size of each entry in /var.",
+      "tags": [
+        "linux",
+        "du",
+        "directory",
+        "disk",
+        "size"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785487589.4945357
+    },
+    {
+      "name": "Directory size sorted biggest first",
+      "command": "du -sh * | sort -rh | head -20",
+      "description": "Shows sizes of files/directories sorted by size, largest first, top 20.",
+      "tags": [
+        "linux",
+        "disk",
+        "du",
+        "size",
+        "top",
+        "sort"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785018983.4945471
+    },
+    {
+      "name": "List block devices",
+      "command": "lsblk -f",
+      "description": "Lists all block devices with filesystem type and mount info.",
+      "tags": [
+        "linux",
+        "block",
+        "disk",
+        "partition",
+        "lsblk"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785555457.4945576
+    },
+    {
+      "name": "List disks and partitions",
+      "command": "fdisk -l",
+      "description": "Lists all disks and partition tables (requires root).",
+      "tags": [
+        "linux",
+        "storage",
+        "fdisk",
+        "disk",
+        "partition"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785060427.4945676
+    },
+    {
+      "name": "Check filesystem",
+      "command": "fsck -y /dev/sda1",
+      "description": "Checks and repairs filesystem on /dev/sda1 automatically.",
+      "tags": [
+        "linux",
+        "disk",
+        "dangerous",
+        "filesystem",
+        "fsck",
+        "repair"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1784984257.4945796
+    },
+    {
+      "name": "Mount filesystem",
+      "command": "mount /dev/sda1 /mnt",
+      "description": "Mounts /dev/sda1 to /mnt directory.",
+      "tags": [
+        "linux",
+        "filesystem",
+        "mount",
+        "disk",
+        "storage"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785781590.494589
+    },
+    {
+      "name": "Unmount filesystem",
+      "command": "umount /mnt",
+      "description": "Mounts /dev/sda1 to /mnt directory.",
+      "tags": [
+        "linux",
+        "filesystem",
+        "mount",
+        "disk",
+        "storage"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785662566.494602
+    },
+    {
+      "name": "Show mounted filesystems",
+      "command": "mount | column -t",
+      "description": "Shows all currently mounted filesystems in nicely formatted columns.",
+      "tags": [
+        "linux",
+        "list",
+        "mount",
+        "disk",
+        "storage"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785055954.4946122
+    },
+    {
+      "name": "UUID of partitions",
+      "command": "blkid",
+      "description": "Shows UUIDs and filesystem types of all partitions.",
+      "tags": [
+        "linux",
+        "uuid",
+        "blkid",
+        "disk",
+        "partition"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785286824.4946225
+    },
+    {
+      "name": "Memory usage",
+      "command": "free -h",
+      "description": "Displays RAM and swap usage in human-readable format.",
+      "tags": [
+        "linux",
+        "memory",
+        "monitoring",
+        "system",
+        "free"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785729284.4946325
+    },
+    {
+      "name": "System uptime and load",
+      "command": "uptime",
+      "description": "Shows how long system has been running and average load.",
+      "tags": [
+        "linux",
+        "monitoring",
+        "system",
+        "uptime",
+        "load"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785016452.494643
+    },
+    {
+      "name": "System information",
+      "command": "uname -a",
+      "description": "Shows kernel name, version and architecture.",
+      "tags": [
+        "linux",
+        "info",
+        "uname",
+        "system",
+        "kernel"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1784999915.494674
+    },
+    {
+      "name": "CPU info",
+      "command": "lscpu",
+      "description": "Displays detailed CPU architecture information.",
+      "tags": [
+        "linux",
+        "lscpu",
+        "system",
+        "hardware",
+        "cpu"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785215906.494706
+    },
+    {
+      "name": "Hardware info",
+      "command": "lshw -short",
+      "description": "Shows short summary of all hardware detected by system.",
+      "tags": [
+        "linux",
+        "info",
+        "system",
+        "hardware",
+        "lshw"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785672419.494722
+    },
+    {
+      "name": "Check OS version",
+      "command": "cat /etc/os-release",
+      "description": "Displays OS distribution and version from /etc/os-release.",
+      "tags": [
+        "linux",
+        "os",
+        "info",
+        "system",
+        "version"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785502136.494737
+    },
+    {
+      "name": "Kernel messages",
+      "command": "dmesg | tail -50",
+      "description": "Shows last 50 kernel messages, useful for diagnosing hardware/driver issues.",
+      "tags": [
+        "linux",
+        "dmesg",
+        "system",
+        "logs",
+        "kernel"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785549485.4947486
+    },
+    {
+      "name": "List processes",
+      "command": "ps aux",
+      "description": "Lists all running processes with user, PID, CPU and memory usage.",
+      "tags": [
+        "linux",
+        "process",
+        "list",
+        "monitoring",
+        "ps"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785433481.494762
+    },
+    {
+      "name": "List processes tree",
+      "command": "ps auxf",
+      "description": "Lists processes in tree view showing parent-child relationships.",
+      "tags": [
+        "linux",
+        "process",
+        "tree",
+        "monitoring",
+        "ps"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785595859.494773
+    },
+    {
+      "name": "Process tree view",
+      "command": "pstree -p",
+      "description": "Shows process tree with PIDs in visual tree format.",
+      "tags": [
+        "linux",
+        "process",
+        "monitoring",
+        "tree",
+        "pstree"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1784987881.4947832
+    },
+    {
+      "name": "Real-time process monitor",
+      "command": "top",
+      "description": "Interactive real-time process monitor with CPU/memory sorting.",
+      "tags": [
+        "linux",
+        "process",
+        "monitoring",
+        "real-time",
+        "top"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785656345.494813
+    },
+    {
+      "name": "Improved process monitor",
+      "command": "htop",
+      "description": "Improved interactive process viewer (htop) with colors and easier controls.",
+      "tags": [
+        "linux",
+        "process",
+        "monitoring",
+        "interactive",
+        "htop"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785811597.4948423
+    },
+    {
+      "name": "Find process by name",
+      "command": "pgrep -a nginx",
+      "description": "Finds processes by name and shows full command line.",
+      "tags": [
+        "linux",
+        "process",
+        "pgrep",
+        "search",
+        "nginx"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785045027.4948635
+    },
+    {
+      "name": "Kill process by PID",
+      "command": "kill -9 <PID>",
+      "description": "Force kills a process by PID (SIGKILL -9). Replace <PID> with actual ID.",
+      "tags": [
+        "linux",
+        "signal",
+        "process",
+        "dangerous",
+        "terminate",
+        "kill"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785516295.4948785
+    },
+    {
+      "name": "Kill process by name",
+      "command": "pkill -9 -f <process_name>",
+      "description": "Kills processes by name pattern using pkill -9.",
+      "tags": [
+        "linux",
+        "process",
+        "pkill",
+        "dangerous",
+        "terminate",
+        "kill"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785764406.4949234
+    },
+    {
+      "name": "Kill all instances",
+      "command": "killall -9 <process_name>",
+      "description": "Kills all instances of a process by name using killall.",
+      "tags": [
+        "linux",
+        "process",
+        "dangerous",
+        "kill",
+        "killall"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785855595.4949422
+    },
+    {
+      "name": "Run process in background",
+      "command": "nohup ./script.sh &",
+      "description": "Runs a script in background with nohup so it continues after logout.",
+      "tags": [
+        "linux",
+        "process",
+        "background",
+        "jobs",
+        "nohup"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785751873.4950013
+    },
+    {
+      "name": "List jobs",
+      "command": "jobs -l",
+      "description": "Lists background jobs in current shell.",
+      "tags": [
+        "linux",
+        "process",
+        "shell",
+        "background",
+        "jobs"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785358942.4950447
+    },
+    {
+      "name": "Bring job to foreground",
+      "command": "fg %1",
+      "description": "Brings background job %1 to foreground.",
+      "tags": [
+        "linux",
+        "process",
+        "fg",
+        "jobs",
+        "foreground"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785148477.4950604
+    },
+    {
+      "name": "Check open files by process",
+      "command": "lsof -p <PID>",
+      "description": "Shows all open files by a specific PID using lsof.",
+      "tags": [
+        "linux",
+        "process",
+        "debug",
+        "files",
+        "lsof"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785204664.4950974
+    },
+    {
+      "name": "Check which files are open on port",
+      "command": "lsof -i :80",
+      "description": "Checks which process is listening on port 80.",
+      "tags": [
+        "linux",
+        "network",
+        "debug",
+        "port",
+        "lsof"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785435086.4951146
+    },
+    {
+      "name": "Strace a process",
+      "command": "strace -p <PID>",
+      "description": "Traces system calls of a running process for debugging.",
+      "tags": [
+        "linux",
+        "process",
+        "debug",
+        "syscall",
+        "strace"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785007228.4951274
+    },
+    {
+      "name": "List users logged in",
+      "command": "who",
+      "description": "Shows currently logged in users.",
+      "tags": [
+        "linux",
+        "login",
+        "monitoring",
+        "users",
+        "who"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785736345.4951398
+    },
+    {
+      "name": "List users and what they do",
+      "command": "w",
+      "description": "Shows logged in users and what command they are running.",
+      "tags": [
+        "linux",
+        "login",
+        "monitoring",
+        "users",
+        "w"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785570413.4951546
+    },
+    {
+      "name": "Last logins",
+      "command": "last -a | head -20",
+      "description": "Shows last 20 login sessions with user, time and source.",
+      "tags": [
+        "linux",
+        "login",
+        "audit",
+        "users",
+        "last"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1784985446.495166
+    },
+    {
+      "name": "Current user ID and groups",
+      "command": "id",
+      "description": "Shows current user UID, GID and group memberships.",
+      "tags": [
+        "linux",
+        "groups",
+        "users",
+        "id",
+        "permissions"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785467767.4951792
+    },
+    {
+      "name": "Add new user",
+      "command": "sudo useradd -m -s /bin/bash newuser",
+      "description": "Creates a new user with home directory and bash shell.",
+      "tags": [
+        "linux",
+        "useradd",
+        "management",
+        "users",
+        "create"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785311362.4951897
+    },
+    {
+      "name": "Set password for user",
+      "command": "sudo passwd username",
+      "description": "Sets or changes password for a user (interactive).",
+      "tags": [
+        "linux",
+        "password",
+        "passwd",
+        "users",
+        "security"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785928233.4952013
+    },
+    {
+      "name": "Add user to group",
+      "command": "sudo usermod -aG sudo username",
+      "description": "Adds user to sudo group without removing existing groups.",
+      "tags": [
+        "linux",
+        "groups",
+        "usermod",
+        "users",
+        "sudo"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785794612.4952123
+    },
+    {
+      "name": "List groups",
+      "command": "getent group | cut -d: -f1",
+      "description": "Lists all system groups from group database.",
+      "tags": [
+        "linux",
+        "groups",
+        "list",
+        "users",
+        "getent"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785216176.495223
+    },
+    {
+      "name": "Switch user",
+      "command": "su - username",
+      "description": "Switches to another user with login environment.",
+      "tags": [
+        "linux",
+        "switch",
+        "users",
+        "su",
+        "login"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1784981830.495233
+    },
+    {
+      "name": "Change file owner",
+      "command": "chown user:group file.txt",
+      "description": "Changes owner and group of a file.",
+      "tags": [
+        "linux",
+        "ownership",
+        "file",
+        "chown",
+        "permissions"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785893069.4952443
+    },
+    {
+      "name": "Change file ownership recursively",
+      "command": "chown -R www-data:www-data /var/www/html",
+      "description": "Recursively changes owner to www-data for web directory.",
+      "tags": [
+        "linux",
+        "chown",
+        "web",
+        "ownership",
+        "recursive",
+        "permissions"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785883800.495259
+    },
+    {
+      "name": "Change file permissions",
+      "command": "chmod 755 script.sh",
+      "description": "Sets executable permission 755 (rwxr-xr-x) for script.",
+      "tags": [
+        "linux",
+        "file",
+        "chmod",
+        "executable",
+        "permissions"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785390518.4952726
+    },
+    {
+      "name": "Change permissions recursively",
+      "command": "chmod -R 644 /var/www/html",
+      "description": "Recursively sets 644 permissions for files under /var/www/html.",
+      "tags": [
+        "linux",
+        "chmod",
+        "recursive",
+        "web",
+        "permissions"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785475784.4952857
+    },
+    {
+      "name": "Check permissions octal",
+      "command": "stat -c '%a %n' *",
+      "description": "Shows octal permissions for all files in current directory.",
+      "tags": [
+        "linux",
+        "file",
+        "stat",
+        "octal",
+        "permissions"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785808203.495298
+    },
+    {
+      "name": "Find files with SUID",
+      "command": "find / -perm -4000 -type f 2>/dev/null",
+      "description": "Finds all SUID binaries, potential privilege escalation vectors.",
+      "tags": [
+        "linux",
+        "security",
+        "suid",
+        "privilege",
+        "audit",
+        "permissions"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785139995.4953132
+    },
+    {
+      "name": "Networking - Show IP addresses",
+      "command": "ip addr show",
+      "description": "Shows all IP addresses and network interfaces details.",
+      "tags": [
+        "linux",
+        "diagnostics",
+        "ip",
+        "addr",
+        "network",
+        "addresses"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785094512.495333
+    },
+    {
+      "name": "Networking - Brief IP list",
+      "command": "ip -br a",
+      "description": "Shows brief list of interfaces with IP and status.",
+      "tags": [
+        "linux",
+        "network",
+        "list",
+        "brief",
+        "ip"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785496900.4953501
+    },
+    {
+      "name": "Networking - Show routing table",
+      "command": "ip route show",
+      "description": "Displays kernel routing table.",
+      "tags": [
+        "linux",
+        "network",
+        "route",
+        "ip",
+        "routing"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785071423.4953628
+    },
+    {
+      "name": "Networking - Show listening ports",
+      "command": "ss -tuln",
+      "description": "Shows listening TCP/UDP ports with numeric addresses.",
+      "tags": [
+        "linux",
+        "sockets",
+        "ports",
+        "ss",
+        "network",
+        "listening"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1784957055.495377
+    },
+    {
+      "name": "Networking - Show listening ports (netstat)",
+      "command": "netstat -tulpn",
+      "description": "Legacy netstat method to show listening ports with PIDs.",
+      "tags": [
+        "linux",
+        "network",
+        "netstat",
+        "listening",
+        "ports"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785909658.495391
+    },
+    {
+      "name": "Networking - Ping host",
+      "command": "ping -c 4 8.8.8.8",
+      "description": "Pings 8.8.8.8 four times to test connectivity.",
+      "tags": [
+        "linux",
+        "network",
+        "diagnostics",
+        "ping",
+        "connectivity"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785612630.4954038
+    },
+    {
+      "name": "Networking - Traceroute",
+      "command": "traceroute google.com",
+      "description": "Traces network path to google.com showing each hop.",
+      "tags": [
+        "linux",
+        "network",
+        "traceroute",
+        "diagnostics",
+        "routing"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785722438.4954169
+    },
+    {
+      "name": "Networking - MTR trace",
+      "command": "mtr --report google.com",
+      "description": "Combines ping and traceroute with report mode for google.com.",
+      "tags": [
+        "linux",
+        "network",
+        "traceroute",
+        "diagnostics",
+        "mtr"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785854299.49543
+    },
+    {
+      "name": "Networking - DNS lookup",
+      "command": "dig google.com +short",
+      "description": "Performs DNS lookup and returns short answer for google.com.",
+      "tags": [
+        "linux",
+        "network",
+        "lookup",
+        "dig",
+        "dns"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785734179.4954422
+    },
+    {
+      "name": "Networking - Reverse DNS",
+      "command": "dig -x 8.8.8.8 +short",
+      "description": "Performs reverse DNS lookup for 8.8.8.8.",
+      "tags": [
+        "linux",
+        "network",
+        "reverse",
+        "dig",
+        "dns"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785896571.4954553
+    },
+    {
+      "name": "Networking - Check DNS with resolv",
+      "command": "nslookup google.com",
+      "description": "Checks DNS resolution using nslookup for google.com.",
+      "tags": [
+        "linux",
+        "network",
+        "diagnostics",
+        "nslookup",
+        "dns"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785422786.4954715
+    },
+    {
+      "name": "Networking - Download file",
+      "command": "wget https://example.com/file.tar.gz",
+      "description": "Downloads a file from URL using wget.",
+      "tags": [
+        "linux",
+        "network",
+        "download",
+        "wget",
+        "http"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785500601.4954846
+    },
+    {
+      "name": "Networking - Curl URL",
+      "command": "curl -I https://google.com",
+      "description": "Fetches HTTP headers for google.com to check status.",
+      "tags": [
+        "linux",
+        "network",
+        "curl",
+        "http",
+        "headers"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785347334.4954972
+    },
+    {
+      "name": "Networking - Curl download",
+      "command": "curl -O https://example.com/file.zip",
+      "description": "Downloads file from URL using curl -O (keeps remote filename).",
+      "tags": [
+        "linux",
+        "network",
+        "curl",
+        "download",
+        "http"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785681988.49551
+    },
+    {
+      "name": "Networking - Check open port",
+      "command": "nc -zv localhost 80",
+      "description": "Checks if port 80 on localhost is open using netcat.",
+      "tags": [
+        "linux",
+        "netcat",
+        "diagnostics",
+        "nc",
+        "network",
+        "port"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785003182.495525
+    },
+    {
+      "name": "Networking - Scan ports with nmap",
+      "command": "nmap -sT -O localhost",
+      "description": "Scans localhost with nmap using TCP connect and OS detection.",
+      "tags": [
+        "linux",
+        "security",
+        "ports",
+        "nmap",
+        "scan",
+        "network"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785853324.4955413
+    },
+    {
+      "name": "Networking - Bandwidth test",
+      "command": "iperf3 -c <server_ip>",
+      "description": "Tests bandwidth to server using iperf3 client. Replace <server_ip>.",
+      "tags": [
+        "linux",
+        "network",
+        "iperf",
+        "performance",
+        "bandwidth"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785883718.4955552
+    },
+    {
+      "name": "Networking - Show arp table",
+      "command": "ip neigh",
+      "description": "Shows ARP / neighbor table with IP to MAC mappings.",
+      "tags": [
+        "linux",
+        "network",
+        "arp",
+        "neighbors",
+        "ip"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785311450.49557
+    },
+    {
+      "name": "Networking - Show active connections",
+      "command": "ss -s",
+      "description": "Shows summary statistics of sockets and connections.",
+      "tags": [
+        "linux",
+        "network",
+        "statistics",
+        "connections",
+        "ss"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785783966.4956205
+    },
+    {
+      "name": "SSH - Connect to server",
+      "command": "ssh user@server_ip -p 22",
+      "description": "Connects to remote server via SSH on port 22. Replace user and server_ip.",
+      "tags": [
+        "linux",
+        "login",
+        "remote",
+        "ssh",
+        "network"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785740847.4956396
+    },
+    {
+      "name": "SSH - Copy file via SCP",
+      "command": "scp file.txt user@host:/path/",
+      "description": "Copies a file to remote host via SCP.",
+      "tags": [
+        "linux",
+        "file",
+        "scp",
+        "remote",
+        "copy",
+        "ssh"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785223302.4956567
+    },
+    {
+      "name": "SSH - Copy file via SCP recursive",
+      "command": "scp -r dir/ user@host:/path/",
+      "description": "Recursively copies a directory to remote host via SCP.",
+      "tags": [
+        "linux",
+        "scp",
+        "copy",
+        "directory",
+        "ssh",
+        "recursive"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785305883.495674
+    },
+    {
+      "name": "SSH - Rsync over SSH",
+      "command": "rsync -avz -e ssh /local/path user@host:/remote/path",
+      "description": "Syncs local path to remote via rsync over SSH with archive and compression.",
+      "tags": [
+        "linux",
+        "sync",
+        "backup",
+        "remote",
+        "ssh",
+        "rsync"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785770409.495689
+    },
+    {
+      "name": "SSH - Key generation",
+      "command": "ssh-keygen -t ed25519 -C \"admin@example.com\"",
+      "description": "Generates a new ed25519 SSH key pair with email comment.",
+      "tags": [
+        "linux",
+        "security",
+        "ed25519",
+        "keys",
+        "keygen",
+        "ssh"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785232021.4957042
+    },
+    {
+      "name": "SSH - Copy SSH key to server",
+      "command": "ssh-copy-id user@host",
+      "description": "Copies your public SSH key to remote host for passwordless login.",
+      "tags": [
+        "linux",
+        "keys",
+        "auth",
+        "ssh-copy-id",
+        "remote",
+        "ssh"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785455420.4957204
+    },
+    {
+      "name": "Services - List all services",
+      "command": "systemctl list-units --type=service",
+      "description": "Lists all systemd service units.",
+      "tags": [
+        "linux",
+        "services",
+        "systemd",
+        "list",
+        "systemctl"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785787586.4957354
+    },
+    {
+      "name": "Services - Status of service",
+      "command": "systemctl status nginx",
+      "description": "Shows status and recent logs of nginx service.",
+      "tags": [
+        "linux",
+        "services",
+        "systemd",
+        "status",
+        "nginx"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785253942.49575
+    },
+    {
+      "name": "Services - Start service",
+      "command": "sudo systemctl start nginx",
+      "description": "Starts nginx service via systemctl.",
+      "tags": [
+        "linux",
+        "services",
+        "systemd",
+        "start",
+        "nginx"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785676579.4957638
+    },
+    {
+      "name": "Services - Stop service",
+      "command": "sudo systemctl stop nginx",
+      "description": "Stops nginx service.",
+      "tags": [
+        "linux",
+        "services",
+        "systemd",
+        "stop",
+        "nginx"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785382168.4957778
+    },
+    {
+      "name": "Services - Restart service",
+      "command": "sudo systemctl restart nginx",
+      "description": "Starts nginx service via systemctl.",
+      "tags": [
+        "linux",
+        "services",
+        "systemd",
+        "start",
+        "nginx"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785013785.4957933
+    },
+    {
+      "name": "Services - Enable service at boot",
+      "command": "sudo systemctl enable nginx",
+      "description": "Enables nginx to start at boot.",
+      "tags": [
+        "linux",
+        "services",
+        "systemd",
+        "enable",
+        "autostart"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785046141.4958088
+    },
+    {
+      "name": "Services - Disable service",
+      "command": "sudo systemctl disable nginx",
+      "description": "Disables nginx from starting at boot.",
+      "tags": [
+        "linux",
+        "services",
+        "systemd",
+        "disable"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785030929.495839
+    },
+    {
+      "name": "Services - Reload systemd",
+      "command": "sudo systemctl daemon-reload",
+      "description": "Reloads systemd manager configuration after editing unit files.",
+      "tags": [
+        "linux",
+        "services",
+        "systemd",
+        "daemon-reload"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785842013.4958622
+    },
+    {
+      "name": "Services - Check failed services",
+      "command": "systemctl --failed",
+      "description": "Shows all failed systemd units.",
+      "tags": [
+        "linux",
+        "services",
+        "systemd",
+        "failed",
+        "debug"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785668839.4958842
+    },
+    {
+      "name": "Logs - Systemd journal tail",
+      "command": "journalctl -f",
+      "description": "Follows systemd journal in real-time (like tail -f).",
+      "tags": [
+        "linux",
+        "logs",
+        "systemd",
+        "journalctl",
+        "follow"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785772553.495922
+    },
+    {
+      "name": "Logs - Journal for a service",
+      "command": "journalctl -u nginx --since today",
+      "description": "Shows journal logs for nginx since today.",
+      "tags": [
+        "linux",
+        "logs",
+        "systemd",
+        "nginx",
+        "journalctl",
+        "service"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785298592.4959452
+    },
+    {
+      "name": "Logs - Journal errors",
+      "command": "journalctl -p 3 -xb",
+      "description": "Shows critical and error priority messages from journal with explanation.",
+      "tags": [
+        "linux",
+        "logs",
+        "systemd",
+        "errors",
+        "debug",
+        "journalctl"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785006650.4959648
+    },
+    {
+      "name": "Logs - Tail syslog",
+      "command": "tail -f /var/log/syslog",
+      "description": "Live tails /var/log/syslog.",
+      "tags": [
+        "linux",
+        "logs",
+        "monitoring",
+        "tail",
+        "syslog"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785341674.495981
+    },
+    {
+      "name": "Logs - Tail auth log",
+      "command": "tail -f /var/log/auth.log",
+      "description": "Live tails authentication log for SSH login attempts.",
+      "tags": [
+        "linux",
+        "logs",
+        "auth",
+        "security",
+        "tail"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785223328.495997
+    },
+    {
+      "name": "Logs - Check cron logs",
+      "command": "grep CRON /var/log/syslog | tail -20",
+      "description": "Shows last 20 cron job executions from syslog.",
+      "tags": [
+        "linux",
+        "logs",
+        "scheduler",
+        "grep",
+        "cron"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785252664.496012
+    },
+    {
+      "name": "Package - Ubuntu update list",
+      "command": "sudo apt update",
+      "description": "Updates package lists from repositories (Debian/Ubuntu).",
+      "tags": [
+        "linux",
+        "debian",
+        "update",
+        "apt",
+        "package",
+        "ubuntu"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785907745.4960294
+    },
+    {
+      "name": "Package - Ubuntu upgrade",
+      "command": "sudo apt upgrade -y",
+      "description": "Upgrades all packages to latest versions.",
+      "tags": [
+        "linux",
+        "upgrade",
+        "debian",
+        "apt",
+        "package",
+        "ubuntu"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785581108.4960454
+    },
+    {
+      "name": "Package - Install package (Debian)",
+      "command": "sudo apt install -y <package>",
+      "description": "Installs a package via apt. Replace <package> with name.",
+      "tags": [
+        "linux",
+        "install",
+        "debian",
+        "apt",
+        "package",
+        "ubuntu"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785658570.4960628
+    },
+    {
+      "name": "Package - Search package (Debian)",
+      "command": "apt search <package>",
+      "description": "Searches for a package in apt repositories.",
+      "tags": [
+        "linux",
+        "search",
+        "apt",
+        "package",
+        "debian"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785369433.496102
+    },
+    {
+      "name": "Package - Remove package",
+      "command": "sudo apt remove <package>",
+      "description": "Removes a package but keeps config files.",
+      "tags": [
+        "linux",
+        "remove",
+        "apt",
+        "package",
+        "debian"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785229466.4961298
+    },
+    {
+      "name": "Package - Autoremove",
+      "command": "sudo apt autoremove -y",
+      "description": "Removes unused dependencies automatically.",
+      "tags": [
+        "linux",
+        "cleanup",
+        "apt",
+        "package",
+        "autoremove"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785160043.4961479
+    },
+    {
+      "name": "Package - RHEL/CentOS update",
+      "command": "sudo yum update -y",
+      "description": "Updates all packages via yum (RHEL/CentOS 7).",
+      "tags": [
+        "linux",
+        "rhel",
+        "update",
+        "centos",
+        "package",
+        "yum"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785152771.4961667
+    },
+    {
+      "name": "Package - RHEL install",
+      "command": "sudo yum install -y <package>",
+      "description": "Installs package via yum. Replace <package>.",
+      "tags": [
+        "linux",
+        "install",
+        "rhel",
+        "centos",
+        "package",
+        "yum"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785166334.4961836
+    },
+    {
+      "name": "Package - DNF upgrade (Fedora/RHEL8+)",
+      "command": "sudo dnf upgrade -y",
+      "description": "Upgrades packages via dnf (RHEL8+, Fedora).",
+      "tags": [
+        "linux",
+        "upgrade",
+        "fedora",
+        "rhel",
+        "package",
+        "dnf"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785000795.4962032
+    },
+    {
+      "name": "Package - DNF install",
+      "command": "sudo dnf install -y <package>",
+      "description": "Installs package via dnf.",
+      "tags": [
+        "linux",
+        "install",
+        "fedora",
+        "package",
+        "dnf"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785467580.4962347
+    },
+    {
+      "name": "Security - UFW status",
+      "command": "sudo ufw status verbose",
+      "description": "Shows UFW firewall status with verbose rules.",
+      "tags": [
+        "linux",
+        "ufw",
+        "firewall",
+        "security",
+        "status"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785610196.4962578
+    },
+    {
+      "name": "Security - UFW enable",
+      "command": "sudo ufw enable",
+      "description": "Enables UFW firewall.",
+      "tags": [
+        "linux",
+        "ufw",
+        "firewall",
+        "security",
+        "enable"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785291091.4962747
+    },
+    {
+      "name": "Security - UFW allow port",
+      "command": "sudo ufw allow 22/tcp",
+      "description": "Allows incoming traffic on TCP port 22 (SSH) via UFW.",
+      "tags": [
+        "linux",
+        "allow",
+        "security",
+        "ufw",
+        "ssh",
+        "firewall"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785343312.4962924
+    },
+    {
+      "name": "Security - Firewalld list",
+      "command": "sudo firewall-cmd --list-all",
+      "description": "Lists all firewalld zones, services and ports.",
+      "tags": [
+        "linux",
+        "firewalld",
+        "list",
+        "firewall",
+        "security"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785792413.4963086
+    },
+    {
+      "name": "Security - Firewalld open port",
+      "command": "sudo firewall-cmd --add-port=80/tcp --permanent && sudo firewall-cmd --reload",
+      "description": "Permanently opens port 80/tcp in firewalld and reloads.",
+      "tags": [
+        "linux",
+        "firewalld",
+        "security",
+        "firewall",
+        "port",
+        "http"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785482065.4963498
+    },
+    {
+      "name": "Security - IPTables list",
+      "command": "sudo iptables -L -n -v",
+      "description": "Lists iptables rules with packet counters and numeric IPs.",
+      "tags": [
+        "linux",
+        "list",
+        "firewall",
+        "security",
+        "iptables"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785643678.496449
+    },
+    {
+      "name": "Security - SELinux status",
+      "command": "sestatus",
+      "description": "Shows SELinux mode and policy status.",
+      "tags": [
+        "linux",
+        "status",
+        "security",
+        "selinux"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785042825.4964716
+    },
+    {
+      "name": "Security - Check listening as root",
+      "command": "sudo ss -tulnp | grep LISTEN",
+      "description": "Shows listening services running as root (security audit).",
+      "tags": [
+        "linux",
+        "security",
+        "audit",
+        "ss",
+        "listening",
+        "root"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785680086.496515
+    },
+    {
+      "name": "Security - Check sudo access",
+      "command": "sudo -l",
+      "description": "Shows what sudo privileges current user has.",
+      "tags": [
+        "linux",
+        "audit",
+        "security",
+        "sudo",
+        "privilege"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785166223.4965532
+    },
+    {
+      "name": "Security - Last failed logins",
+      "command": "lastb | head -20",
+      "description": "Shows last 20 failed login attempts via lastb.",
+      "tags": [
+        "linux",
+        "security",
+        "failed",
+        "login",
+        "lastb",
+        "audit"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785307418.496579
+    },
+    {
+      "name": "Performance - IOStat",
+      "command": "iostat -x 1 10",
+      "description": "Shows IO statistics per device, 1 sec interval for 10 iterations.",
+      "tags": [
+        "linux",
+        "monitoring",
+        "io",
+        "disk",
+        "performance",
+        "iostat"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785495231.4965992
+    },
+    {
+      "name": "Performance - VMStat",
+      "command": "vmstat 1 10",
+      "description": "Shows virtual memory, CPU, IO statistics.",
+      "tags": [
+        "linux",
+        "monitoring",
+        "cpu",
+        "performance",
+        "memory",
+        "vmstat"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785755535.4966393
+    },
+    {
+      "name": "Performance - Free memory repeatedly",
+      "command": "watch -n 1 free -h",
+      "description": "Watches free memory every second.",
+      "tags": [
+        "linux",
+        "memory",
+        "free",
+        "watch",
+        "performance"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785815831.496664
+    },
+    {
+      "name": "Performance - CPU load by process",
+      "command": "ps -eo pcpu,pid,user,args | sort -k 1 -r | head -20",
+      "description": "Shows top 20 processes by CPU usage.",
+      "tags": [
+        "linux",
+        "monitoring",
+        "ps",
+        "cpu",
+        "top",
+        "performance"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785493857.496686
+    },
+    {
+      "name": "Performance - Memory load by process",
+      "command": "ps -eo pmem,pid,user,args | sort -k 1 -r | head -20",
+      "description": "Shows top 20 processes by memory usage.",
+      "tags": [
+        "linux",
+        "monitoring",
+        "ps",
+        "top",
+        "performance",
+        "memory"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785763418.496708
+    },
+    {
+      "name": "Performance - SAR CPU history",
+      "command": "sar -u 1 5",
+      "description": "Shows CPU usage history via SAR.",
+      "tags": [
+        "linux",
+        "sar",
+        "history",
+        "performance",
+        "cpu"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785234767.4967258
+    },
+    {
+      "name": "Performance - Check uptime history",
+      "command": "uptime; cat /proc/loadavg",
+      "description": "Shows current uptime and load average from /proc/loadavg.",
+      "tags": [
+        "linux",
+        "proc",
+        "uptime",
+        "load",
+        "performance"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785870404.4967434
+    },
+    {
+      "name": "Cron - List crontab",
+      "command": "crontab -l",
+      "description": "Lists current user's cron jobs.",
+      "tags": [
+        "linux",
+        "cron",
+        "scheduler",
+        "list",
+        "crontab"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785201404.4967606
+    },
+    {
+      "name": "Cron - Edit crontab",
+      "command": "crontab -e",
+      "description": "Opens crontab in editor to edit scheduled jobs.",
+      "tags": [
+        "linux",
+        "cron",
+        "edit",
+        "crontab",
+        "scheduler"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785648687.4967759
+    },
+    {
+      "name": "Cron - System cron list",
+      "command": "ls -la /etc/cron.*/",
+      "description": "Lists system-wide cron directories and jobs.",
+      "tags": [
+        "linux",
+        "cron",
+        "scheduler",
+        "system",
+        "list"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785137171.4967926
+    },
+    {
+      "name": "Archive - Tar compress",
+      "command": "tar -czvf archive.tar.gz /path/to/dir",
+      "description": "Creates compressed tar.gz archive of a directory.",
+      "tags": [
+        "linux",
+        "backup",
+        "compress",
+        "archive",
+        "tar",
+        "gzip"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785826432.4968126
+    },
+    {
+      "name": "Archive - Tar extract",
+      "command": "tar -xzvf archive.tar.gz",
+      "description": "Extracts tar.gz archive to current directory.",
+      "tags": [
+        "linux",
+        "archive",
+        "extract",
+        "tar",
+        "decompression"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785206495.4968302
+    },
+    {
+      "name": "Archive - Zip folder",
+      "command": "zip -r archive.zip /path/to/dir",
+      "description": "Recursively zips a directory into archive.zip.",
+      "tags": [
+        "linux",
+        "compress",
+        "archive",
+        "backup",
+        "zip"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785762259.496847
+    },
+    {
+      "name": "Archive - Unzip",
+      "command": "unzip archive.zip",
+      "description": "Unzips archive.zip to current directory.",
+      "tags": [
+        "linux",
+        "archive",
+        "unzip",
+        "zip",
+        "decompression"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785087764.4968626
+    },
+    {
+      "name": "Rsync - Sync directory locally",
+      "command": "rsync -avh --progress source/ dest/",
+      "description": "Syncs source to dest locally with progress, preserving permissions.",
+      "tags": [
+        "linux",
+        "local",
+        "backup",
+        "sync",
+        "rsync"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785505712.496882
+    },
+    {
+      "name": "Rsync - Backup with delete",
+      "command": "rsync -avh --delete /src/ /backup/",
+      "description": "Mirrors /src to /backup, deleting files in backup that don't exist in src.",
+      "tags": [
+        "linux",
+        "mirror",
+        "backup",
+        "dangerous",
+        "rsync",
+        "delete"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785544830.4969008
+    },
+    {
+      "name": "Text processing - Grep recursive",
+      "command": "grep -Rin \"error\" /var/log/ 2>/dev/null",
+      "description": "Recursively searches for 'error' case-insensitive in /var/log.",
+      "tags": [
+        "linux",
+        "text",
+        "logs",
+        "search",
+        "grep",
+        "recursive"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785394933.4969213
+    },
+    {
+      "name": "Text processing - Find and replace in file",
+      "command": "sed -i 's/old/new/g' file.txt",
+      "description": "Replaces all occurrences of 'old' with 'new' in file.txt using sed.",
+      "tags": [
+        "linux",
+        "editing",
+        "sed",
+        "replace",
+        "text"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785523624.4969435
+    },
+    {
+      "name": "Text processing - AWK print columns",
+      "command": "awk '{print $1, $3}' file.txt",
+      "description": "Prints first and third columns from file.txt using awk.",
+      "tags": [
+        "linux",
+        "awk",
+        "columns",
+        "text",
+        "processing"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785384320.4969625
+    },
+    {
+      "name": "Text processing - Sort and unique",
+      "command": "sort file.txt | uniq -c | sort -rn",
+      "description": "Sorts file and shows unique line counts sorted by frequency.",
+      "tags": [
+        "linux",
+        "uniq",
+        "text",
+        "analysis",
+        "processing",
+        "sort"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785061151.4969826
+    },
+    {
+      "name": "Text processing - Count lines",
+      "command": "wc -l /var/log/syslog",
+      "description": "Counts number of lines in /var/log/syslog.",
+      "tags": [
+        "linux",
+        "count",
+        "lines",
+        "text",
+        "wc"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785809051.4970026
     }
   ],
   "Trace32": [
     {
       "name": "Reset Target",
-      "command": "SYStem.RESeT"
+      "command": "SYStem.RESeT",
+      "description": "Resets the target processor via Trace32 debugger.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "target",
+        "system",
+        "reset"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785452475.4970193
+    },
+    {
+      "name": "System Up",
+      "command": "SYStem.Up",
+      "description": "Powers up target and initializes debugger connection.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "system",
+        "power",
+        "up"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785159461.4970305
+    },
+    {
+      "name": "System Down",
+      "command": "SYStem.Down",
+      "description": "Powers down target and disconnects debugger.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "system",
+        "down"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785329807.4970398
+    },
+    {
+      "name": "System Mode Attach",
+      "command": "SYStem.Mode Attach",
+      "description": "Attaches debugger to running target without resetting.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "debug",
+        "attach",
+        "mode"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785462046.4970498
+    },
+    {
+      "name": "System CPU Selection",
+      "command": "SYStem.CPU <CPU_TYPE>",
+      "description": "Selects CPU type for debugging. Replace <CPU_TYPE>.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "selection",
+        "config",
+        "cpu"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785870874.49706
+    },
+    {
+      "name": "System Config Debug Port",
+      "command": "SYStem.CONFIG.DEBUGPORTTYPE JTAG",
+      "description": "Configures debug port type to JTAG.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "debug",
+        "jtag",
+        "port",
+        "config"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785289540.4971054
+    },
+    {
+      "name": "Load ELF File",
+      "command": "Data.LOAD.Elf <file.elf> /NoCODE",
+      "description": "Loads ELF file without loading code (symbols only mode).",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "symbols",
+        "file",
+        "load",
+        "elf"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785558996.497123
+    },
+    {
+      "name": "Load Symbols Only",
+      "command": "Data.LOAD.Elf <file.elf> /NoClear /NoCODE",
+      "description": "Loads symbols from ELF without clearing previous symbols and without code.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "symbols",
+        "load",
+        "noclear",
+        "elf"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785883017.497159
+    },
+    {
+      "name": "Dump Memory",
+      "command": "Data.DUMP <address>",
+      "description": "Dumps memory at specified address.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "memory",
+        "address",
+        "dump"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785598950.4971745
+    },
+    {
+      "name": "Dump Memory Range",
+      "command": "Data.DUMP <start_address>..<end_address>",
+      "description": "Dumps memory range from start to end address.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "memory",
+        "range",
+        "dump"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785149877.4971886
+    },
+    {
+      "name": "Set Memory",
+      "command": "Data.Set <address> %Long <value>",
+      "description": "Sets memory at address with long value.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "memory",
+        "set",
+        "write"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785913897.4972
+    },
+    {
+      "name": "List Breakpoints",
+      "command": "Break.List",
+      "description": "Lists all set breakpoints.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "list",
+        "breakpoints",
+        "break"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785673282.4972134
+    },
+    {
+      "name": "Set Code Breakpoint at Symbol",
+      "command": "Break.Set <symbol> /Program",
+      "description": "Sets program breakpoint at symbol.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "symbol",
+        "breakpoint",
+        "program"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785555099.4972436
+    },
+    {
+      "name": "Set Data Breakpoint (Watchpoint)",
+      "command": "Break.Set <address> /ReadWrite /DATA",
+      "description": "Sets data watchpoint (read/write) at address.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "data",
+        "breakpoint",
+        "watchpoint",
+        "rw"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785107356.4972606
+    },
+    {
+      "name": "Set Breakpoint on Address",
+      "command": "Break.Set 0x<address> /Program",
+      "description": "Sets program breakpoint at hex address.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "address",
+        "breakpoint",
+        "program"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785764190.4972725
+    },
+    {
+      "name": "Delete All Breakpoints",
+      "command": "Break.Delete /All",
+      "description": "Deletes all breakpoints.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "delete",
+        "breakpoint",
+        "all"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785520915.4973013
+    },
+    {
+      "name": "Disable Breakpoint",
+      "command": "Break.DISable <bp_number>",
+      "description": "Disables breakpoint by number.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "disable",
+        "breakpoint"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785710091.4973202
+    },
+    {
+      "name": "Go (Run) Target",
+      "command": "Go",
+      "description": "Starts/resumes target execution.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "target",
+        "run",
+        "go"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785571932.4973686
+    },
+    {
+      "name": "Go Until Address",
+      "command": "Go.Until <address>",
+      "description": "Runs target until specified address is reached.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "address",
+        "run",
+        "until",
+        "go"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785367586.497388
+    },
+    {
+      "name": "Go Return (Run until function return)",
+      "command": "Go.Return",
+      "description": "Runs until current function returns.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "run",
+        "return",
+        "function"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785616859.4974322
+    },
+    {
+      "name": "Break (Halt) Target",
+      "command": "Break",
+      "description": "Halts target execution.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "break",
+        "halt",
+        "stop"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785607894.4974504
+    },
+    {
+      "name": "Step Over Single Instruction",
+      "command": "Step.Over",
+      "description": "Steps over next instruction (does not enter function).",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "over",
+        "step",
+        "instruction"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785017302.497479
+    },
+    {
+      "name": "Step Into Function",
+      "command": "Step.Into",
+      "description": "Steps into function call.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "step",
+        "into",
+        "function"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1784970930.4975023
+    },
+    {
+      "name": "Step Out of Function",
+      "command": "Step.Out",
+      "description": "Steps out of current function.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "step",
+        "out",
+        "function"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785931103.4975157
+    },
+    {
+      "name": "List Call Stack",
+      "command": "Frame /Locals /Caller",
+      "description": "Shows call stack with locals and caller info.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "frame",
+        "call",
+        "locals",
+        "stack"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785603880.497529
+    },
+    {
+      "name": "Show Registers",
+      "command": "Register /All",
+      "description": "Shows all CPU registers.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "show",
+        "registers",
+        "all",
+        "cpu"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785559637.497542
+    },
+    {
+      "name": "Set Register",
+      "command": "Register.Set <reg_name> <value>",
+      "description": "Sets register value. Replace reg_name and value.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "write",
+        "set",
+        "register"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785818388.4975529
+    },
+    {
+      "name": "Show Watch Window",
+      "command": "Var.Watch %H <variable>",
+      "description": "Shows watch window with hex formatting for variable.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "watch",
+        "var",
+        "variable"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1784994844.4975643
+    },
+    {
+      "name": "Add to Watch",
+      "command": "Var.AddWatch <variable>",
+      "description": "Adds variable to watch window.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "add",
+        "watch",
+        "variable"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785469575.4975753
+    },
+    {
+      "name": "Show Local Variables",
+      "command": "Var.LOCAL",
+      "description": "Shows local variables of current function.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "local",
+        "variables",
+        "var"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785539777.497587
+    },
+    {
+      "name": "Evaluate Expression",
+      "command": "PRINT <expression>",
+      "description": "Evaluates and prints expression result.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "evaluate",
+        "print",
+        "expression"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785442609.4975982
+    },
+    {
+      "name": "Trace ON",
+      "command": "Trace.ON",
+      "description": "Enables program trace recording.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "trace",
+        "on",
+        "enable"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785730194.497609
+    },
+    {
+      "name": "Trace OFF",
+      "command": "Trace.OFF",
+      "description": "Disables trace recording.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "trace",
+        "off",
+        "disable"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785304432.497619
+    },
+    {
+      "name": "Trace List",
+      "command": "Trace.List",
+      "description": "Shows recorded trace list.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "trace",
+        "list"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785906759.497631
+    },
+    {
+      "name": "Trace Find Address",
+      "command": "Trace.Find <address>",
+      "description": "Searches trace for specific address.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "trace",
+        "find",
+        "search"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785889423.4976442
+    },
+    {
+      "name": "OS Awareness Enable",
+      "command": "TASK.CONFIG <OS_TYPE>",
+      "description": "Enables OS awareness for specified OS type.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "os",
+        "task",
+        "awareness",
+        "config"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1784985624.4976587
+    },
+    {
+      "name": "List Tasks (OS)",
+      "command": "TASK.List",
+      "description": "Lists OS tasks/threads.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "os",
+        "list",
+        "tasks"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785349182.4976704
+    },
+    {
+      "name": "Show specific Task",
+      "command": "TASK.List <task_name>",
+      "description": "Shows details for specific task by name.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "os",
+        "specific",
+        "task"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785678594.4976819
+    },
+    {
+      "name": "Peripheral File Load",
+      "command": "PER.Set <per_file>",
+      "description": "Loads peripheral definition file to show register view.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "per",
+        "file",
+        "registers",
+        "peripheral"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785787971.497695
+    },
+    {
+      "name": "Reset and Go",
+      "command": "SYStem.RESeT; Go",
+      "description": "Resets target and immediately starts running.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "run",
+        "reset",
+        "go"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785542462.4977062
+    },
+    {
+      "name": "Memory Compare",
+      "command": "Data.COMPARE <addr1> <addr2> <length>",
+      "description": "Compares two memory regions for differences.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "memory",
+        "diff",
+        "compare"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785247393.4977179
+    },
+    {
+      "name": "Save Memory to File",
+      "command": "Data.SAVE.Binary <file.bin> <address>++<size>",
+      "description": "Saves memory region to binary file.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "memory",
+        "file",
+        "binary",
+        "save"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785350705.497731
+    },
+    {
+      "name": "Execute Script",
+      "command": "DO <script.cmm>",
+      "description": "Executes Trace32 PRACTICE script .cmm.",
+      "tags": [
+        "trace32",
+        "debugger",
+        "embedded",
+        "cmm",
+        "script",
+        "do",
+        "execute"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785936738.4977436
     }
   ],
   "Bash": [
     {
-      "name": "List DIR Special",
-      "command": "DIR /B"
+      "name": "List DIR Special (Windows CMD equiv)",
+      "command": "DIR /B",
+      "description": "Lists directory contents in bare format (Windows DIR /B equivalent but using ls).",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "filesystem",
+        "list",
+        "bare",
+        "windows-equiv"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785046435.4977584
+    },
+    {
+      "name": "List files with Bash (Linux)",
+      "command": "ls -1",
+      "description": "Lists files one per line.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "filesystem",
+        "list",
+        "ls"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785854204.4977705
+    },
+    {
+      "name": "Bash version",
+      "command": "bash --version",
+      "description": "Shows installed bash version.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "version",
+        "info"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785158205.4977806
+    },
+    {
+      "name": "Display history",
+      "command": "history",
+      "description": "Displays command history of current shell.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "history"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785424891.497792
+    },
+    {
+      "name": "Repeat last command with sudo",
+      "command": "sudo !!",
+      "description": "Re-runs last command with sudo (useful after permission denied).",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "history",
+        "trick",
+        "sudo"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785526517.4978032
+    },
+    {
+      "name": "Search history",
+      "command": "history | grep <keyword>",
+      "description": "Searches history for a keyword. Replace <keyword>.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "history",
+        "grep",
+        "search"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785794334.4978151
+    },
+    {
+      "name": "Clear screen",
+      "command": "clear",
+      "description": "Clears the terminal screen.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "terminal",
+        "clear"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785642217.4978254
+    },
+    {
+      "name": "Last directory",
+      "command": "cd -",
+      "description": "Returns to previous directory.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "cd",
+        "navigation",
+        "directory"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785259130.4978688
+    },
+    {
+      "name": "Create file with content",
+      "command": "echo \"Hello World\" > file.txt",
+      "description": "Creates file.txt with 'Hello World' content, overwriting existing.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "echo",
+        "file",
+        "create",
+        "redirect"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785857228.4978874
+    },
+    {
+      "name": "Append to file",
+      "command": "echo \"more content\" >> file.txt",
+      "description": "Appends content to file.txt without overwriting.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "echo",
+        "file",
+        "append"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785270111.4979005
+    },
+    {
+      "name": "Cat file",
+      "command": "cat file.txt",
+      "description": "Displays entire contents of file.txt.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "cat",
+        "view",
+        "file"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785468373.4979136
+    },
+    {
+      "name": "Less file (scrollable)",
+      "command": "less file.txt",
+      "description": "Opens file.txt in scrollable pager less.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "view",
+        "less",
+        "pager"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785915980.4979272
+    },
+    {
+      "name": "Head file (first 20 lines)",
+      "command": "head -n 20 file.txt",
+      "description": "Shows first 20 lines of file.txt.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "file",
+        "view",
+        "head"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785150844.4979384
+    },
+    {
+      "name": "Tail file (last 50 lines)",
+      "command": "tail -n 50 file.txt",
+      "description": "Shows last 50 lines of file.txt.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "file",
+        "view",
+        "tail"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785130625.4979494
+    },
+    {
+      "name": "Tail follow live",
+      "command": "tail -f /var/log/syslog",
+      "description": "Live follows syslog as new lines are appended.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "logs",
+        "tail",
+        "syslog",
+        "follow"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785763031.497962
+    },
+    {
+      "name": "Count processes",
+      "command": "ps aux | wc -l",
+      "description": "Counts total number of processes running.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "process",
+        "ps",
+        "wc",
+        "count"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1784959269.497975
+    },
+    {
+      "name": "Bash for loop files",
+      "command": "for f in *.log; do echo \"Processing $f\"; done",
+      "description": "Loops over all .log files and echoes processing message.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "files",
+        "for-loop",
+        "scripting"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785863851.4979873
+    },
+    {
+      "name": "Bash for loop range",
+      "command": "for i in {1..100}; do echo $i; done",
+      "description": "Loops from 1 to 100 and echoes each number.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "range",
+        "for-loop",
+        "scripting"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785547688.4980233
+    },
+    {
+      "name": "Bash if condition",
+      "command": "if [ -f file.txt ]; then echo \"exists\"; else echo \"not found\"; fi",
+      "description": "Checks if file.txt exists and prints exists/not found.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "file",
+        "scripting",
+        "if",
+        "condition"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785847396.498061
+    },
+    {
+      "name": "Check variable",
+      "command": "if [ -z \"$VAR\" ]; then echo \"empty\"; fi",
+      "description": "Checks if variable VAR is empty.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "scripting",
+        "if",
+        "check",
+        "variable"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785939219.498102
+    },
+    {
+      "name": "Export environment variable",
+      "command": "export MY_VAR=value",
+      "description": "Exports environment variable MY_VAR with value.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "env",
+        "export",
+        "variable"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785222418.4981377
+    },
+    {
+      "name": "Show environment variables",
+      "command": "env | sort",
+      "description": "Shows all environment variables sorted.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "env",
+        "variables",
+        "list"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785468611.4981577
+    },
+    {
+      "name": "Show specific env",
+      "command": "echo $PATH",
+      "description": "Prints value of PATH environment variable.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "env",
+        "echo",
+        "path"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785530035.4981933
+    },
+    {
+      "name": "Alias creation",
+      "command": "alias ll='ls -la --color=auto'",
+      "description": "Creates alias ll for ls -la with colors.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "shortcut",
+        "ls",
+        "alias"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785837126.4982095
+    },
+    {
+      "name": "Function example",
+      "command": "mkcd() { mkdir -p \"$1\" && cd \"$1\"; }",
+      "description": "Defines function mkcd that creates directory and cd into it.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "scripting",
+        "mkcd",
+        "function"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785916417.498224
+    },
+    {
+      "name": "Find executable path",
+      "command": "which python3",
+      "description": "Finds full path of python3 executable.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "path",
+        "which",
+        "executable"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785107753.4982374
+    },
+    {
+      "name": "Type of command",
+      "command": "type -a ls",
+      "description": "Shows type and location of ls command (alias, builtin, etc).",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "type",
+        "info",
+        "command"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785924498.498251
+    },
+    {
+      "name": "Set executable permission",
+      "command": "chmod +x script.sh",
+      "description": "Makes script.sh executable.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "chmod",
+        "executable",
+        "permissions"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785831716.498264
+    },
+    {
+      "name": "Run bash script",
+      "command": "bash script.sh",
+      "description": "Runs bash script script.sh.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "run",
+        "script"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785617712.4982753
+    },
+    {
+      "name": "Run bash with debug",
+      "command": "bash -x script.sh",
+      "description": "Runs script.sh with trace (prints each command before execution).",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "trace",
+        "debug",
+        "script"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785501922.4982877
+    },
+    {
+      "name": "Background job and disown",
+      "command": "nohup ./long_job.sh > output.log 2>&1 & disown",
+      "description": "Runs long job fully detached from terminal, logging output, and disowns it.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "nohup",
+        "disown",
+        "background",
+        "jobs"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785295507.498308
+    },
+    {
+      "name": "Exit codes check",
+      "command": "echo $?",
+      "description": "Prints exit code of last command ($?).",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "error",
+        "debug",
+        "exit-code"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785215452.4983222
+    },
+    {
+      "name": "Pipe and grep",
+      "command": "dmesg | grep -i error",
+      "description": "Filters dmesg output for errors (case-insensitive).",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "filter",
+        "pipe",
+        "dmesg",
+        "grep"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785603469.4983404
+    },
+    {
+      "name": "Redirect stdout and stderr",
+      "command": "command > out.log 2>&1",
+      "description": "Redirects both stdout and stderr to out.log.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "logs",
+        "stdout",
+        "redirect",
+        "stderr"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785005008.4983602
+    },
+    {
+      "name": "Here document",
+      "command": "cat <<EOF > file.txt\nLine1\nLine2\nEOF",
+      "description": "Creates file.txt using here-document with multiple lines.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "file",
+        "heredoc",
+        "create"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785410727.4983723
+    },
+    {
+      "name": "Use xargs",
+      "command": "find . -name \"*.tmp\" | xargs rm -v",
+      "description": "Finds .tmp files and deletes them verbosely using xargs.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "delete",
+        "xargs",
+        "find"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785590212.4983835
+    },
+    {
+      "name": "Parallel execution",
+      "command": "cat hosts.txt | xargs -P 10 -I {} ping -c 1 {}",
+      "description": "Pings 10 hosts in parallel from hosts.txt using xargs -P.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "xargs",
+        "performance",
+        "ping",
+        "parallel"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785022944.498397
+    },
+    {
+      "name": "Watch command repeat",
+      "command": "watch -n 2 'df -h'",
+      "description": "Repeats df -h every 2 seconds with watch.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "monitoring",
+        "watch",
+        "repeat"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785447168.498412
+    },
+    {
+      "name": "Cron job example",
+      "command": "(crontab -l; echo \"0 2 * * * /path/backup.sh\") | crontab -",
+      "description": "Adds a cron job to run backup.sh daily at 2 AM.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "cron",
+        "scheduler",
+        "crontab",
+        "backup"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785492190.498426
+    },
+    {
+      "name": "String manipulation - uppercase",
+      "command": "echo ${var^^}",
+      "description": "Converts variable var to uppercase using bash parameter expansion.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "string",
+        "uppercase",
+        "parameter"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785127341.4984393
+    },
+    {
+      "name": "String manipulation - replace",
+      "command": "echo ${var//old/new}",
+      "description": "Replaces all occurrences of old with new in variable var.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "string",
+        "replace",
+        "parameter"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785061809.4984667
+    },
+    {
+      "name": "Arithmetic in bash",
+      "command": "echo $((5+10*2))",
+      "description": "Performs arithmetic calculation 5+10*2 in bash.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "calculation",
+        "arithmetic",
+        "math"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785514927.498501
+    },
+    {
+      "name": "Process substitution",
+      "command": "diff <(ls dir1) <(ls dir2)",
+      "description": "Compares outputs of two ls commands using process substitution.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "diff",
+        "advanced",
+        "process-substitution"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785315837.4985213
+    },
+    {
+      "name": "Trap Ctrl+C",
+      "command": "trap 'echo \"Interrupted\"; exit 1' INT",
+      "description": "Traps Ctrl+C (SIGINT) to print message and exit with code 1.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "signal",
+        "cleanup",
+        "scripting",
+        "trap"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785847065.4985363
+    },
+    {
+      "name": "Read user input",
+      "command": "read -p \"Enter name: \" name; echo $name",
+      "description": "Prompts user for name and echoes it.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "interactive",
+        "read",
+        "input"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785362099.4985502
+    },
+    {
+      "name": "Check bash shell options",
+      "command": "set -o",
+      "description": "Shows current bash shell options set via set -o.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "set",
+        "options"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785522000.498564
+    },
+    {
+      "name": "Safe bash header",
+      "command": "set -euo pipefail",
+      "description": "Safe bash script header that exits on error, undefined vars and pipe failures.",
+      "tags": [
+        "bash",
+        "shell",
+        "linux",
+        "scripting",
+        "header",
+        "best-practice",
+        "safe"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785722984.4985988
+    }
+  ],
+  "Docker": [
+    {
+      "name": "List containers",
+      "command": "docker ps -a",
+      "description": "Lists all containers including stopped ones.",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "list",
+        "ps",
+        "containers"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785262188.4986172
+    },
+    {
+      "name": "List images",
+      "command": "docker images",
+      "description": "Lists all Docker images.",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "list",
+        "images"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785002835.4986289
+    },
+    {
+      "name": "Pull image",
+      "command": "docker pull ubuntu:22.04",
+      "description": "Pulls ubuntu:22.04 image from Docker Hub.",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "image",
+        "pull",
+        "ubuntu"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785839518.49864
+    },
+    {
+      "name": "Run container interactive",
+      "command": "docker run -it ubuntu /bin/bash",
+      "description": "Runs ubuntu container interactively with bash shell.",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "interactive",
+        "bash",
+        "run",
+        "ubuntu"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785325836.4986758
+    },
+    {
+      "name": "Run container detached with port",
+      "command": "docker run -d -p 8080:80 --name web nginx",
+      "description": "Runs nginx detached, mapping host 8080 to container 80, named web.",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "run",
+        "web",
+        "nginx",
+        "detached",
+        "port"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785341827.4986932
+    },
+    {
+      "name": "Stop container",
+      "command": "docker stop <container_id>",
+      "description": "Stops a running container by ID or name.",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "stop"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785372572.498727
+    },
+    {
+      "name": "Remove container",
+      "command": "docker rm -f <container_id>",
+      "description": "Force removes a container even if running.",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "remove",
+        "force",
+        "rm"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785116185.4987721
+    },
+    {
+      "name": "Remove image",
+      "command": "docker rmi <image_id>",
+      "description": "Removes a Docker image by ID.",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "image",
+        "remove",
+        "rmi"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785001150.4987884
+    },
+    {
+      "name": "View logs",
+      "command": "docker logs -f <container_id>",
+      "description": "Follows logs of a container in real-time.",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "logs",
+        "follow"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785852192.4988003
+    },
+    {
+      "name": "Execute shell in container",
+      "command": "docker exec -it <container_id> /bin/bash",
+      "description": "Opens interactive bash shell inside running container.",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "bash",
+        "shell",
+        "exec"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785719182.49883
+    },
+    {
+      "name": "Inspect container",
+      "command": "docker inspect <container_id>",
+      "description": "Shows detailed JSON info about container configuration.",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "debug",
+        "json",
+        "inspect"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785773965.4988477
+    },
+    {
+      "name": "Stats live",
+      "command": "docker stats",
+      "description": "Shows live CPU, memory, network and IO stats for all containers.",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "monitoring",
+        "performance",
+        "live",
+        "stats"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785753641.4988625
+    },
+    {
+      "name": "Prune unused system",
+      "command": "docker system prune -a",
+      "description": "Removes all unused containers, networks, images and build cache (dangerous).",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "prune",
+        "cleanup",
+        "dangerous",
+        "system"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785521225.4988763
+    },
+    {
+      "name": "Build image",
+      "command": "docker build -t myapp:latest .",
+      "description": "Builds Docker image tagged myapp:latest from Dockerfile in current dir.",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "build",
+        "myapp",
+        "dockerfile",
+        "image"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785892612.4988906
+    },
+    {
+      "name": "Compose up",
+      "command": "docker compose up -d",
+      "description": "Starts all services defined in docker-compose.yml in detached mode.",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "services",
+        "detached",
+        "up",
+        "compose"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785628660.4989028
+    },
+    {
+      "name": "Compose logs",
+      "command": "docker compose logs -f",
+      "description": "Follows aggregated logs of all compose services.",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "logs",
+        "follow",
+        "compose"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785631936.498914
+    },
+    {
+      "name": "Compose down",
+      "command": "docker compose down",
+      "description": "Stops and removes compose containers, networks.",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "down",
+        "stop",
+        "compose"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785650555.4989245
+    },
+    {
+      "name": "Copy file from container",
+      "command": "docker cp <container_id>:/path/file ./file",
+      "description": "Copies a file from container's filesystem to host.",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "file",
+        "host",
+        "copy",
+        "cp"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785788451.498938
+    },
+    {
+      "name": "Network list",
+      "command": "docker network ls",
+      "description": "Lists Docker networks.",
+      "tags": [
+        "docker",
+        "container",
+        "devops",
+        "network",
+        "list",
+        "networks"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1784979583.4989488
+    }
+  ],
+  "Kubernetes": [
+    {
+      "name": "Get nodes",
+      "command": "kubectl get nodes -o wide",
+      "description": "Lists all Kubernetes nodes with wide output (IP, OS, etc).",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "devops",
+        "kubectl",
+        "get",
+        "wide",
+        "nodes",
+        "cluster"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785335587.498965
+    },
+    {
+      "name": "Get pods",
+      "command": "kubectl get pods -A",
+      "description": "Lists all pods in all namespaces.",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "devops",
+        "kubectl",
+        "get",
+        "all-namespaces",
+        "pods"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785210329.4989765
+    },
+    {
+      "name": "Get pods in namespace",
+      "command": "kubectl get pods -n kube-system",
+      "description": "Lists pods in kube-system namespace.",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "devops",
+        "kubectl",
+        "kube-system",
+        "get",
+        "namespace",
+        "pods"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785473362.498989
+    },
+    {
+      "name": "Describe pod",
+      "command": "kubectl describe pod <pod_name>",
+      "description": "Shows detailed information about a pod for debugging.",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "devops",
+        "kubectl",
+        "debug",
+        "pod",
+        "describe"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785266644.499
+    },
+    {
+      "name": "Logs of pod",
+      "command": "kubectl logs -f <pod_name>",
+      "description": "Follows logs of a pod in real-time.",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "devops",
+        "kubectl",
+        "logs",
+        "pod",
+        "follow"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785083185.4990127
+    },
+    {
+      "name": "Exec into pod",
+      "command": "kubectl exec -it <pod_name> -- /bin/bash",
+      "description": "Opens interactive bash shell inside a pod.",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "devops",
+        "kubectl",
+        "pod",
+        "debug",
+        "shell",
+        "exec"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785342067.4990246
+    },
+    {
+      "name": "Apply manifest",
+      "command": "kubectl apply -f deployment.yaml",
+      "description": "Applies Kubernetes manifest file deployment.yaml.",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "devops",
+        "kubectl",
+        "manifest",
+        "yaml",
+        "apply",
+        "deployment"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785899198.4990373
+    },
+    {
+      "name": "Delete resource",
+      "command": "kubectl delete -f deployment.yaml",
+      "description": "Deletes resources defined in deployment.yaml.",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "devops",
+        "kubectl",
+        "manifest",
+        "delete",
+        "deployment"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785356546.4990487
+    },
+    {
+      "name": "Get services",
+      "command": "kubectl get svc -A",
+      "description": "Lists all services across all namespaces.",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "devops",
+        "kubectl",
+        "services",
+        "get",
+        "svc"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785483038.4990594
+    },
+    {
+      "name": "Get deployments",
+      "command": "kubectl get deployments -A",
+      "description": "Lists all deployments across namespaces.",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "devops",
+        "kubectl",
+        "deployments",
+        "all",
+        "get"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785004032.4990907
+    },
+    {
+      "name": "Scale deployment",
+      "command": "kubectl scale deployment <name> --replicas=3",
+      "description": "Scales deployment to 3 replicas.",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "devops",
+        "kubectl",
+        "replicas",
+        "scale",
+        "deployment"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785128672.4991107
+    },
+    {
+      "name": "Port forward",
+      "command": "kubectl port-forward svc/<service> 8080:80",
+      "description": "Forwards local port 8080 to service port 80 for debugging.",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "devops",
+        "kubectl",
+        "network",
+        "debug",
+        "port-forward",
+        "service"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785384249.4991264
+    },
+    {
+      "name": "Check cluster info",
+      "command": "kubectl cluster-info",
+      "description": "Shows Kubernetes cluster master and dashboard info.",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "devops",
+        "kubectl",
+        "info",
+        "cluster",
+        "cluster-info"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785909286.4991426
+    },
+    {
+      "name": "Top nodes and pods",
+      "command": "kubectl top nodes; kubectl top pods -A",
+      "description": "Shows resource usage (CPU/memory) for nodes and pods (requires metrics-server).",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "devops",
+        "kubectl",
+        "nodes",
+        "monitoring",
+        "pods",
+        "top"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1784984399.4991593
+    },
+    {
+      "name": "Get events sorted",
+      "command": "kubectl get events --sort-by=.lastTimestamp",
+      "description": "Shows cluster events sorted by last timestamp for debugging.",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "devops",
+        "kubectl",
+        "debug",
+        "troubleshoot",
+        "events",
+        "sorted"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1784986388.4991727
+    }
+  ],
+  "Git": [
+    {
+      "name": "Clone repo",
+      "command": "git clone https://github.com/user/repo.git",
+      "description": "Clones a remote repository from GitHub via HTTPS.",
+      "tags": [
+        "git",
+        "vcs",
+        "version-control",
+        "clone",
+        "remote",
+        "github"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785390734.4991856
+    },
+    {
+      "name": "Status",
+      "command": "git status",
+      "description": "Shows working tree status: modified, staged, untracked files.",
+      "tags": [
+        "git",
+        "vcs",
+        "version-control",
+        "working-tree",
+        "status"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785016487.4991958
+    },
+    {
+      "name": "Add files",
+      "command": "git add .",
+      "description": "Stages all changes in current directory for next commit.",
+      "tags": [
+        "git",
+        "vcs",
+        "version-control",
+        "files",
+        "add",
+        "stage"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785294665.499207
+    },
+    {
+      "name": "Commit",
+      "command": "git commit -m \"message\"",
+      "description": "Commits staged changes with a message.",
+      "tags": [
+        "git",
+        "vcs",
+        "version-control",
+        "message",
+        "commit"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785893272.4992168
+    },
+    {
+      "name": "Push",
+      "command": "git push origin main",
+      "description": "Pushes local commits to remote origin main branch.",
+      "tags": [
+        "git",
+        "vcs",
+        "version-control",
+        "remote",
+        "push",
+        "origin",
+        "main"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785408228.4992282
+    },
+    {
+      "name": "Pull latest",
+      "command": "git pull origin main",
+      "description": "Pulls latest changes from remote main branch.",
+      "tags": [
+        "git",
+        "vcs",
+        "version-control",
+        "pull",
+        "origin",
+        "main",
+        "remote"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785910144.4992394
+    },
+    {
+      "name": "List branches",
+      "command": "git branch -a",
+      "description": "Lists all local and remote branches.",
+      "tags": [
+        "git",
+        "vcs",
+        "version-control",
+        "list",
+        "branch",
+        "branches",
+        "remote"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785528624.499251
+    },
+    {
+      "name": "Create new branch",
+      "command": "git checkout -b feature/new-feature",
+      "description": "Creates and switches to new feature branch feature/new-feature.",
+      "tags": [
+        "git",
+        "vcs",
+        "version-control",
+        "checkout",
+        "branch",
+        "feature",
+        "create"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785583204.499262
+    },
+    {
+      "name": "Merge branch",
+      "command": "git merge feature/new-feature",
+      "description": "Merges feature/new-feature branch into current branch.",
+      "tags": [
+        "git",
+        "vcs",
+        "version-control",
+        "merge",
+        "branch",
+        "feature"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1784998474.4992933
+    },
+    {
+      "name": "Log one line",
+      "command": "git log --oneline --graph --all -20",
+      "description": "Shows git log graph compact one-line for last 20 commits across all branches.",
+      "tags": [
+        "git",
+        "vcs",
+        "version-control",
+        "log",
+        "graph",
+        "history",
+        "oneline"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785617771.4993093
+    },
+    {
+      "name": "Stash changes",
+      "command": "git stash",
+      "description": "Temporarily stashes uncommitted changes.",
+      "tags": [
+        "git",
+        "vcs",
+        "version-control",
+        "temporary",
+        "save",
+        "stash"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785287059.4993472
+    },
+    {
+      "name": "Apply stash",
+      "command": "git stash pop",
+      "description": "Applies and removes latest stashed changes.",
+      "tags": [
+        "git",
+        "vcs",
+        "version-control",
+        "pop",
+        "apply",
+        "stash"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785273828.4993634
+    },
+    {
+      "name": "Diff",
+      "command": "git diff",
+      "description": "Shows unstaged changes differences.",
+      "tags": [
+        "git",
+        "vcs",
+        "version-control",
+        "diff",
+        "changes",
+        "unstaged"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785553625.499379
+    },
+    {
+      "name": "Reset last commit soft",
+      "command": "git reset --soft HEAD~1",
+      "description": "Undoes last commit keeping changes staged (soft reset HEAD~1).",
+      "tags": [
+        "git",
+        "vcs",
+        "version-control",
+        "soft",
+        "undo",
+        "reset",
+        "commit"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785155488.499392
+    },
+    {
+      "name": "Cherry pick",
+      "command": "git cherry-pick <commit_hash>",
+      "description": "Applies a specific commit from another branch by hash.",
+      "tags": [
+        "git",
+        "vcs",
+        "version-control",
+        "cherry-pick",
+        "commit",
+        "apply"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785792821.4994032
+    }
+  ],
+  "Windows_Admin": [
+    {
+      "name": "List directory special bare",
+      "command": "DIR /B",
+      "description": "Lists directory in bare format (names only) Windows equivalent of ls -1.",
+      "tags": [
+        "windows",
+        "admin",
+        "dir",
+        "list",
+        "bare",
+        "cmd"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785427886.499418
+    },
+    {
+      "name": "List directory detailed",
+      "command": "dir",
+      "description": "Lists directory contents with details via dir command.",
+      "tags": [
+        "windows",
+        "admin",
+        "detailed",
+        "list",
+        "dir"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785556994.4994297
+    },
+    {
+      "name": "Windows system info",
+      "command": "systeminfo",
+      "description": "Shows Windows system information including OS, RAM, patches.",
+      "tags": [
+        "windows",
+        "admin",
+        "os",
+        "systeminfo",
+        "info"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785448518.499443
+    },
+    {
+      "name": "List running processes Windows",
+      "command": "tasklist",
+      "description": "Lists all running processes on Windows via tasklist.",
+      "tags": [
+        "windows",
+        "admin",
+        "process",
+        "list",
+        "tasklist"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785701504.4994583
+    },
+    {
+      "name": "Kill task Windows",
+      "command": "taskkill /PID <pid> /F",
+      "description": "Force kills a process by PID on Windows.",
+      "tags": [
+        "windows",
+        "admin",
+        "process",
+        "taskkill",
+        "kill"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785754265.4994736
+    },
+    {
+      "name": "IP config Windows",
+      "command": "ipconfig /all",
+      "description": "Shows all network adapter IP configuration on Windows.",
+      "tags": [
+        "windows",
+        "admin",
+        "network",
+        "ip",
+        "ipconfig"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785715149.499489
+    },
+    {
+      "name": "Flush DNS Windows",
+      "command": "ipconfig /flushdns",
+      "description": "Flushes DNS resolver cache on Windows.",
+      "tags": [
+        "windows",
+        "admin",
+        "dns",
+        "flush",
+        "ipconfig"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785389148.4995465
+    },
+    {
+      "name": "Check listening ports Windows",
+      "command": "netstat -ano",
+      "description": "Shows listening ports and owning PIDs on Windows.",
+      "tags": [
+        "windows",
+        "admin",
+        "ports",
+        "netstat",
+        "listening"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785380437.4996192
+    },
+    {
+      "name": "PowerShell list processes",
+      "command": "Get-Process",
+      "description": "Lists processes via PowerShell Get-Process.",
+      "tags": [
+        "windows",
+        "admin",
+        "process",
+        "powershell",
+        "list"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785594382.49966
+    },
+    {
+      "name": "PowerShell get services",
+      "command": "Get-Service",
+      "description": "Lists all Windows services via PowerShell.",
+      "tags": [
+        "windows",
+        "admin",
+        "services",
+        "powershell",
+        "list"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785512601.4997056
+    },
+    {
+      "name": "PowerShell restart service",
+      "command": "Restart-Service -Name wuauserv",
+      "description": "Restarts Windows Update service wuauserv via PowerShell.",
+      "tags": [
+        "windows",
+        "admin",
+        "restart",
+        "powershell",
+        "wuauserv",
+        "service"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785762080.499752
+    },
+    {
+      "name": "PowerShell disk usage",
+      "command": "Get-PSDrive",
+      "description": "Shows disk drives and free space via PowerShell Get-PSDrive.",
+      "tags": [
+        "windows",
+        "admin",
+        "disk",
+        "storage",
+        "drive",
+        "powershell"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785110453.4997728
+    },
+    {
+      "name": "PowerShell system uptime",
+      "command": "(get-date) - (gcim Win32_OperatingSystem).LastBootUpTime",
+      "description": "Calculates system uptime from last boot time via WMI.",
+      "tags": [
+        "windows",
+        "admin",
+        "powershell",
+        "uptime",
+        "wmi"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785932916.4997892
+    },
+    {
+      "name": "PowerShell find large files",
+      "command": "Get-ChildItem C:\\ -Recurse -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 20",
+      "description": "Finds 20 largest files on C: recursively, sorted by size.",
+      "tags": [
+        "windows",
+        "admin",
+        "files",
+        "storage",
+        "powershell",
+        "large"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785450055.4998026
+    },
+    {
+      "name": "Chocolatey install package",
+      "command": "choco install <package> -y",
+      "description": "Installs a package via Chocolatey package manager.",
+      "tags": [
+        "windows",
+        "admin",
+        "install",
+        "chocolatey",
+        "choco",
+        "package"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785208036.499816
+    },
+    {
+      "name": "Windows Update check PowerShell",
+      "command": "Install-Module PSWindowsUpdate; Get-WUList",
+      "description": "Installs PSWindowsUpdate module and lists available Windows updates.",
+      "tags": [
+        "windows",
+        "admin",
+        "windows-update",
+        "wu",
+        "powershell",
+        "patching"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785018673.499829
+    },
+    {
+      "name": "List startup programs",
+      "command": "wmic startup list full",
+      "description": "Lists programs configured to run at startup via WMIC.",
+      "tags": [
+        "windows",
+        "admin",
+        "autostart",
+        "startup",
+        "wmic",
+        "programs"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785876748.4998415
+    }
+  ],
+  "Networking_Tools": [
+    {
+      "name": "Show IP routing (Detailed)",
+      "command": "ip route get 8.8.8.8",
+      "description": "Shows which route would be used to reach 8.8.8.8 with details.",
+      "tags": [
+        "networking",
+        "network",
+        "diagnostics",
+        "route",
+        "ip",
+        "routing"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785920968.4998603
+    },
+    {
+      "name": "HTTP headers with curl",
+      "command": "curl -v https://example.com",
+      "description": "Shows HTTP headers and verbose connection info for example.com via curl.",
+      "tags": [
+        "networking",
+        "network",
+        "diagnostics",
+        "verbose",
+        "headers",
+        "curl",
+        "http"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785666596.4998739
+    },
+    {
+      "name": "Test HTTPS certificate",
+      "command": "echo | openssl s_client -connect google.com:443 -servername google.com | openssl x509 -noout -dates",
+      "description": "Checks HTTPS certificate dates for google.com using openssl s_client.",
+      "tags": [
+        "networking",
+        "network",
+        "diagnostics",
+        "certificate",
+        "openssl",
+        "ssl",
+        "dates",
+        "https"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785831849.499888
+    },
+    {
+      "name": "Bandwidth monitor per interface",
+      "command": "iftop -i eth0",
+      "description": "Real-time bandwidth monitor per interface eth0 using iftop.",
+      "tags": [
+        "networking",
+        "network",
+        "diagnostics",
+        "bandwidth",
+        "eth0",
+        "iftop",
+        "monitor"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785720022.4999003
+    },
+    {
+      "name": "List network interfaces stats",
+      "command": "cat /proc/net/dev",
+      "description": "Shows network interface traffic counters from /proc/net/dev.",
+      "tags": [
+        "networking",
+        "network",
+        "diagnostics",
+        "proc",
+        "interfaces",
+        "stats",
+        "traffic"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1784989892.499913
+    },
+    {
+      "name": "Check gateway",
+      "command": "ip route | grep default",
+      "description": "Shows default gateway from routing table.",
+      "tags": [
+        "networking",
+        "network",
+        "diagnostics",
+        "default",
+        "route",
+        "gateway"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785589003.4999244
+    },
+    {
+      "name": "Add static route",
+      "command": "sudo ip route add 192.168.5.0/24 via 192.168.1.1",
+      "description": "Adds static route 192.168.5.0/24 via 192.168.1.1.",
+      "tags": [
+        "networking",
+        "network",
+        "diagnostics",
+        "static",
+        "route",
+        "add",
+        "routing"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785187755.499937
+    },
+    {
+      "name": "Delete route",
+      "command": "sudo ip route del 192.168.5.0/24",
+      "description": "Deletes static route 192.168.5.0/24.",
+      "tags": [
+        "networking",
+        "network",
+        "diagnostics",
+        "delete",
+        "route",
+        "routing"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785503497.4999502
+    },
+    {
+      "name": "Capture packets",
+      "command": "sudo tcpdump -i eth0 port 80 -n",
+      "description": "Captures TCP port 80 packets on eth0 with tcpdump.",
+      "tags": [
+        "networking",
+        "network",
+        "diagnostics",
+        "packets",
+        "capture",
+        "tcpdump",
+        "http"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785732396.4999695
+    },
+    {
+      "name": "Capture and save pcap",
+      "command": "sudo tcpdump -i eth0 -w capture.pcap",
+      "description": "Captures all packets on eth0 and saves to capture.pcap.",
+      "tags": [
+        "networking",
+        "network",
+        "diagnostics",
+        "pcap",
+        "capture",
+        "save",
+        "tcpdump"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785781417.4999833
+    },
+    {
+      "name": "Speed test CLI",
+      "command": "curl -s https://raw.githubusercontent.com/sivel/speedtest-cli/master/speedtest.py | python3 -",
+      "description": "Runs speedtest-cli from GitHub to test internet speed via Python.",
+      "tags": [
+        "networking",
+        "network",
+        "diagnostics",
+        "python",
+        "bandwidth",
+        "curl",
+        "speedtest"
+      ],
+      "favorite": false,
+      "usage_count": 0,
+      "last_used": 0.0,
+      "created": 1785319795.4999964
     }
   ]
 }
