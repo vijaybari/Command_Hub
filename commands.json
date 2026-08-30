@@ -20,5 +20,19 @@
       "name": "List DIR Special",
       "command": "DIR /B"
     }
+  ],
+  "Git": [
+    {
+      "name": "Git Status",
+      "command": "git status"
+    },
+    {
+      "name": "Add All Files",
+      "command": "git add ."
+    },
+    {
+      "name": "Push",
+      "command": "git push origin main"
+    }
   ]
 }

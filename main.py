@@ -24,6 +24,7 @@ class CommandHub(QWidget):
 
         self.data = {}
         self.current_category = None
+        self.current_command = None
 
         self.old_pos = None
 
@@ -65,9 +66,13 @@ class CommandHub(QWidget):
         self.add_category_btn = QPushButton("+ Category")
         self.add_category_btn.clicked.connect(self.add_category)
 
+        self.delete_category_btn = QPushButton("Delete Category")
+        self.delete_category_btn.clicked.connect(self.delete_category)
+
         left_layout.addWidget(QLabel("Categories"))
         left_layout.addWidget(self.category_list)
         left_layout.addWidget(self.add_category_btn)
+        left_layout.addWidget(self.delete_category_btn)
 
         # RIGHT PANEL
         right_layout = QVBoxLayout()
@@ -77,9 +82,11 @@ class CommandHub(QWidget):
         self.search_bar.textChanged.connect(self.filter_commands)
 
         self.commands_container = QVBoxLayout()
-
         self.add_command_btn = QPushButton("+ Command")
         self.add_command_btn.clicked.connect(self.add_command)
+
+        self.delete_command_btn = QPushButton("− Command")
+        self.delete_command_btn.clicked.connect(self.delete_command)
 
         self.status_label = QLabel("Ready")
         self.status_label.setAlignment(Qt.AlignmentFlag.AlignRight)
@@ -87,6 +94,7 @@ class CommandHub(QWidget):
         right_layout.addWidget(self.search_bar)
         right_layout.addLayout(self.commands_container)
         right_layout.addWidget(self.add_command_btn)
+        right_layout.addWidget(self.delete_command_btn)
         right_layout.addWidget(self.status_label)
 
         content_layout.addLayout(left_layout, 1)
@@ -136,6 +144,46 @@ class CommandHub(QWidget):
                 self.save_data()
                 self.load_data()
 
+    def delete_category(self):
+        if not self.current_category:
+            QMessageBox.warning(
+                self,
+                "Error",
+                "Select a category first!"
+            )
+            return
+
+        reply = QMessageBox.question(
+            self,
+            "Delete Category",
+            f"Are you sure you want to delete "
+            f"'{self.current_category}' and all its commands?",
+            QMessageBox.StandardButton.Yes |
+            QMessageBox.StandardButton.No
+        )
+
+        if reply == QMessageBox.StandardButton.Yes:
+
+            deleted_category = self.current_category
+
+            del self.data[self.current_category]
+
+            self.current_category = None
+            self.current_command = None
+
+            self.save_data()
+            self.load_data()
+
+            # Clear commands area
+            for i in reversed(range(self.commands_container.count())):
+                widget = self.commands_container.itemAt(i).widget()
+                if widget:
+                    widget.deleteLater()
+
+            self.status_label.setText(
+                f"Deleted category: {deleted_category}"
+            )
+
     # ---------------- COMMANDS ----------------
     def display_commands(self, filter_text=""):
         for i in reversed(range(self.commands_container.count())):
@@ -152,9 +200,22 @@ class CommandHub(QWidget):
 
             btn = QPushButton(cmd["name"])
             btn.setToolTip(cmd["command"])
-            btn.clicked.connect(lambda _, c=cmd["command"]: self.copy_command(c))
+
+            btn.clicked.connect(
+                lambda _, c=cmd["command"], n=cmd["name"]:
+                self.select_command(c, n)
+            )
 
             self.commands_container.addWidget(btn)
+
+    def select_command(self, command, name):
+        self.current_command = {
+            "name": name,
+            "command": command
+        }
+
+        QGuiApplication.clipboard().setText(command)
+        self.status_label.setText(f"Copied: {command}")
 
     def filter_commands(self):
         self.display_commands(self.search_bar.text())
@@ -162,6 +223,49 @@ class CommandHub(QWidget):
     def copy_command(self, command):
         QGuiApplication.clipboard().setText(command)
         self.status_label.setText(f"Copied: {command}")
+
+    def delete_command(self):
+        if not self.current_category:
+            QMessageBox.warning(
+                self,
+                "Error",
+                "Select a category first!"
+            )
+            return
+
+        if not self.current_command:
+            QMessageBox.warning(
+                self,
+                "Error",
+                "Select a command first!"
+            )
+            return
+
+        reply = QMessageBox.question(
+            self,
+            "Delete Command",
+            f"Are you sure you want to delete "
+            f"'{self.current_command['name']}'?",
+            QMessageBox.StandardButton.Yes |
+            QMessageBox.StandardButton.No
+        )
+
+        if reply == QMessageBox.StandardButton.Yes:
+
+            self.data[self.current_category].remove(
+                self.current_command
+            )
+
+            self.save_data()
+
+            deleted_name = self.current_command["name"]
+            self.current_command = None
+
+            self.display_commands(self.search_bar.text())
+
+            self.status_label.setText(
+                f"Deleted: {deleted_name}"
+            )
 
     def add_command(self):
         if not self.current_category:
